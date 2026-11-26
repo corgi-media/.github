@@ -1,0 +1,22 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agents-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint organization documentation
+        run: bash scripts/agents-lint.sh .
+
+      - name: Run agents-lint positive and negative tests
+        run: bash scripts/test-agents-lint.sh

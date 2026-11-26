@@ -1,0 +1,55 @@
+name: rust
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: caller
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: caller
+
+      - name: Checkout organization scripts
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: corgi-org
+
+      - name: Read MSRV
+        id: msrv
+        run: |
+          version=$(sed -n 's/^rust-version *= *"\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          test -n "$version" || { echo "rust-version missing from Cargo.toml" >&2; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ steps.msrv.outputs.version }}
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: taiki-e/install-action@cargo-hack
+
+      - uses: taiki-e/install-action@cargo-deny
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: caller
+
+      - run: cargo xtask ci
+        env:
+          CORGI_ORG_DIR: ${{ github.workspace }}/corgi-org
