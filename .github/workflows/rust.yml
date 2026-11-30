@@ -16,12 +16,12 @@ jobs:
       run:
         working-directory: caller
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: caller
 
       - name: Checkout organization scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
