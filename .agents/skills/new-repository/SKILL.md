@@ -9,7 +9,7 @@ Use this skill when creating a new repository under `corgi-media` or promoting a
 
 ## Inputs and preconditions
 
-- Determine repository role and license: `MIT` for reusable libraries, `GPL-3.0-only` for server applications.
+- Use `MIT` for reusable libraries and `AGPL-3.0-only` for `corgi-media`.
 - Determine scope: placeholder-only (no `Cargo.toml` yet) or active Rust workspace.
 - Never run `git commit`, `git tag`, `git remote`, or `git push` unless explicitly requested by the user.
 
@@ -17,7 +17,7 @@ Use this skill when creating a new repository under `corgi-media` or promoting a
 
 1. **Repository skeleton**
    - Create `<repo>` (if missing) and run `git init` only if `.git` does not exist.
-   - Add `LICENSE` (`MIT` or `GPL-3.0-only`) and `.gitignore`.
+   - Add `LICENSE` and `.gitignore`.
    - Add `README.md` and `README.zh-CN.md` with identical heading levels outside fenced code blocks.
 
 2. **L1 `AGENTS.md` (`<= 60` lines, idiomatic English)**

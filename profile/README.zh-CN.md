@@ -10,7 +10,7 @@
 |---|---|---|
 | [corgi-http](https://github.com/corgi-media/corgi-http) | HTTP 契约层 | MIT |
 | [corgi-tmdb](https://github.com/corgi-media/corgi-tmdb) | TMDB v3 SDK | MIT |
-| [corgi-media](https://github.com/corgi-media/corgi-media) | 媒体服务器后端 | GPL-3.0-only |
+| [corgi-media](https://github.com/corgi-media/corgi-media) | 媒体服务器后端 | AGPL-3.0-only |
 
 ## 参与贡献
 

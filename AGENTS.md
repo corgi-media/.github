@@ -41,7 +41,7 @@ On entering a repository, read its root `AGENTS.md`; before editing a file, chec
 - Name each Cargo feature after the top-level module it gates; state proc-macro re-exports and feature implications explicitly.
 - When an upstream organization contract cannot express a downstream need, stop and propose the minimal upstream contract change; never bypass it with a parallel wrapper downstream.
 - Mention, compare to, or cite no other media server project.
-- Libraries are `MIT`, `corgi-media` is `GPL-3.0-only`; never depend on or copy code from `corgi-media` into a library.
+- Libraries use `MIT` and `corgi-media` uses `AGPL-3.0-only`. Keep server dependencies and code out of the libraries.
 
 ## Commands
 

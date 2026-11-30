@@ -57,3 +57,8 @@ The reusable Rust workflow loads the lint script from the commit that defines th
 Supersedes the 2026-11-24 entries for Versioning and release and Cross-repository dependencies.
 Use SemVer starting at `0.1.0` and Conventional Commits. Publish `corgi-http` before its dependents, outside routine PR checks. Release automation with `release-plz` is planned.
 Use local `[patch.crates-io]` entries to resolve unpublished organization crates. Standalone registry builds can resolve them once the matching versions are published.
+
+## 2026-11-30 Server license
+
+Supersedes the server license in the 2026-11-24 License and dependency guardrails entry.
+License `corgi-media` under `AGPL-3.0-only` so users of modified server instances can obtain the corresponding source under section 13. Use `MIT` for the libraries and `.github` and retain the dependency boundaries.
