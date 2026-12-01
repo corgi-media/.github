@@ -10,3 +10,4 @@
 - Creating a repository or initializing a Cargo workspace -> [new-repository skill](.agents/skills/new-repository/SKILL.md)
 - Designing public Rust library APIs -> [rust-api-rules.md](.agents/rust-api-rules.md)
 - Naming public concepts or Chinese translations -> [glossary.md](.agents/glossary.md)
+- Evolving agent rules, lints, or skills -> [governance-guide.md](.agents/governance-guide.md)
