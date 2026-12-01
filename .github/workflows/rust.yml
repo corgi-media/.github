@@ -12,20 +12,8 @@ env:
 jobs:
   ci:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: caller
     steps:
       - uses: actions/checkout@v5
-        with:
-          path: caller
-
-      - name: Checkout organization scripts
-        uses: actions/checkout@v5
-        with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
-          path: corgi-org
 
       - name: Read MSRV
         id: msrv
@@ -47,9 +35,5 @@ jobs:
       - uses: taiki-e/install-action@cargo-deny
 
       - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: caller
 
       - run: cargo xtask ci
-        env:
-          CORGI_ORG_DIR: ${{ github.workspace }}/corgi-org
