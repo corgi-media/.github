@@ -8,12 +8,13 @@ Use these terms for the corresponding concepts. Preserve upstream identifiers an
 |---|---|---|---|
 | Library | 媒体库 | A set of folders holding one kind of media | collection, catalog |
 | Movie | 电影 | A single feature-length title | film |
+| Collection | 合集 | A group of related movies | |
 | Series | 剧集 | An episodic title with seasons | show, TV show |
 | Season | 季 | An ordered group of episodes in a series | |
 | Episode | 集 | One installment of a season | |
-| Person | 人物 | Cast or crew member | actor, people |
+| Person | 人员 | Cast or crew member | actor, people |
 | Subscription | 订阅 | A standing order to acquire future releases | watch, follow |
-| Media request | 求片 | A user's request to add a title (`MediaRequest`) | bare "request" |
+| Media request | 入库申请 | A user's request to add a title (`MediaRequest`) | bare "request" |
 | Discovery | 发现 | Browsing titles not yet in any library | explore |
 
 ## HTTP
