@@ -2,6 +2,17 @@ name: rust
 
 on:
   workflow_call:
+    inputs:
+      targets:
+        description: Optional space-separated Rust compilation targets to install on stable (e.g. wasm32-wasip2)
+        required: false
+        type: string
+        default: ""
+      apt-packages:
+        description: Optional space-separated Ubuntu apt packages to install before cargo xtask ci (e.g. ffmpeg)
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -29,6 +40,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+          targets: ${{ inputs.targets }}
+
+      - name: Install optional system packages
+        if: ${{ inputs.apt-packages != '' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ${{ inputs.apt-packages }}
 
       - uses: taiki-e/install-action@cargo-hack
 

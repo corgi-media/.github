@@ -15,7 +15,7 @@ Use these terms for the corresponding concepts. Preserve upstream identifiers an
 | Person | 人员 | Cast or crew member | actor, people |
 | Subscription | 订阅 | A standing order to acquire future releases | watch, follow |
 | Media request | 入库申请 | A user's request to add a title (`MediaRequest`) | bare "request" |
-| Discovery | 发现 | Browsing titles not yet in any library | explore |
+| Discovery | 发现 | Searching and browsing titles (both collected and uncollected) with unified lifecycle projection | explore |
 
 ## HTTP
 
