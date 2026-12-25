@@ -61,7 +61,9 @@ for path in targets:
         invalid += 1
         continue
 
-    new_lines = lines[:begin_idx + 1] + rule_lines + lines[end_idx:]
+    # Pad the list with blank lines so Markdown formatters keep it separated from the markers.
+    block = [""] + rule_lines + [""]
+    new_lines = lines[:begin_idx + 1] + block + lines[end_idx:]
     updated = "\n".join(new_lines) + ("\n" if content.endswith("\n") or new_lines else "")
     plans.append((path, rel, content, updated))
 
