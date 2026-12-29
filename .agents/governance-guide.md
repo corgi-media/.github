@@ -12,11 +12,14 @@ On-demand reference for maintaining and evolving Corgi Media's agent instruction
 
 ## Rules hygiene (admission criteria)
 
-Add a new rule to `AGENTS.md` or `org-rules.md` only when all three hold (`zed-industries/zed`):
+Require an explicit user request before changing agent instructions or files under `.agents/`. A review or feature request alone does not authorize edits. Report suggested changes separately.
+
+Even with authorization, add a new rule to `AGENTS.md` or `org-rules.md` only when all four hold (`zed-industries/zed`):
 
 1. **Not self-evident**: Agents cannot discover it from code or `cargo xtask ci`.
 2. **Observed failure or hard contract**: Backed by a real mistake or a high-cost architectural/security boundary.
 3. **Scoped and durable**: Placed at the narrowest applicable layer (workspace container, org, repo, or crate) without status prose or brittle symbol names.
+4. **No duplication**: Omit constraints already enforced by types, tests, configuration, or component defaults.
 
 ## Gradual adoption backlog
 

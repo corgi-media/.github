@@ -1,3 +1,4 @@
+- Create, edit, move, or delete any `AGENTS.md` or content under `.agents/` only when the user explicitly requests those changes. Otherwise, propose improvements separately.
 - Keep organization dependencies one-way: `corgi-media` -> `corgi-tmdb` -> `corgi-http` (and `corgi-media` -> `corgi-http`). If downstream needs a new upstream contract, propose the smallest upstream change first.
 - Use registry versions in downstream `Cargo.toml` manifests and publish upstream crates before their dependents.
 - Prefer documented public APIs and stable contracts over upstream implementation details. Document known upstream defects and limitations, and leave them to upstream unless their impact materially compromises security, correctness, reliability, or interoperability.
